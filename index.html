@@ -125,14 +125,70 @@
       margin-bottom: 10px;
     }
 
-    .hero-section {
+        .hero-section {
       position: relative;
-      padding: 84px 0 76px;
-      background: radial-gradient(circle at 15% 20%, #F3E5D3 0%, transparent 45%),
-                  radial-gradient(circle at 85% 75%, #E7D5C0 0%, transparent 50%),
-                  var(--cream);
+      padding: 96px 0 88px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(223, 195, 165, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(198, 152, 120, 0.35) 0%, transparent 48%),
+        radial-gradient(circle at 55% 10%, rgba(243, 229, 211, 0.8) 0%, transparent 55%),
+        var(--cream);
       overflow: hidden;
     }
+
+    /* Декоративный слой на фоне главного экрана */
+    .hero-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      animation: heroFloat 12s infinite alternate ease-in-out;
+    }
+
+    .orb-left {
+      width: 340px;
+      height: 340px;
+      background: rgba(214, 178, 144, 0.45);
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb-right {
+      width: 380px;
+      height: 380px;
+      background: rgba(168, 118, 84, 0.25);
+      bottom: -100px;
+      right: -40px;
+      animation-delay: -6s;
+    }
+
+    .hero-curves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.45;
+    }
+
+    .hero-art-icon {
+      position: absolute;
+      color: var(--caramel);
+      opacity: 0.22;
+      animation: heroFloat 9s infinite alternate ease-in-out;
+    }
+
+    @keyframes heroFloat {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(18px, -20px) rotate(5deg) scale(1.05); }
+    }
+
 
     .hero-inner {
       display: grid;
