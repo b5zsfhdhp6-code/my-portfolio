@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карина Сунагатуллина — Графический дизайнер | Портфолио</title>
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --sand: #EFE5D8;
+      --latte: #DFD0BE;
+      --coffee: #2A201C;
+      --espresso: #1D1512;
+      --caramel: #A87654;
+      --caramel-light: #C69878;
+      --text-main: #2A201C;
+      --text-soft: #6B5B52;
+      --border: #DFD2C3;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--cream);
+      line-height: 1.6;
+    }
+
+    body { margin: 0; padding: 0; overflow-x: hidden; }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      margin-top: 0;
+    }
+
+    /* Плавающие дизайнерские иконки на фоне */
+    .floating-icons {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-item {
+      position: absolute;
+      color: var(--caramel);
+      opacity: 0.14;
+      animation: driftIcon 14s infinite ease-in-out alternate;
+    }
+
+    @keyframes driftIcon {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-22px) rotate(6deg); }
+      100% { transform: translateY(12px) rotate(-5deg); }
+    }
+    header {
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.25s;
+    }
+
+    nav a:hover { color: var(--caramel); }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 2.2px;
+      font-weight: 700;
+      color: var(--caramel);
+      margin-bottom: 10px;
+    }
+
+    .hero-section {
+      position: relative;
+      padding: 84px 0 76px;
+      background: radial-gradient(circle at 15% 20%, #F3E5D3 0%, transparent 45%),
+                  radial-gradient(circle at 85% 75%, #E7D5C0 0%, transparent 50%),
+                  var(--cream);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero h1 { font-size: 3.1rem; line-height: 1.12; margin-bottom: 18px; }
+    .hero h1 em { font-style: italic; color: var(--caramel); }
+    .hero p { font-size: 1.05rem; color: var(--text-soft); max-width: 560px; margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-dark {
+      display: inline-block;
+      background: var(--coffee);
+      color: #FAF6F0;
+      padding: 14px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.25s;
+    }
+    .btn-dark:hover { background: var(--caramel); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--coffee);
+      padding: 13px 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--caramel);
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { background: var(--sand); }
+
+    .hero-moodboard {
+      background: rgba(255, 253, 250, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 20px 40px -15px rgba(42, 32, 28, 0.12);
+    }
+
+    .exp-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .exp-badge {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .palette-row { display: flex; gap: 8px; margin: 16px 0; }
+    .swatch {
+      flex: 1; height: 44px; border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.06);
+      display: flex; align-items: flex-end; padding: 5px;
+      font-size: 0.65rem; font-weight: 600;
+    }
+    .marquee-bar {
+      background: var(--coffee);
+      color: #EFE5D8;
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid #3D2F29;
+      border-bottom: 1px solid #3D2F29;
+      position: relative;
+      z-index: 1;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 32s linear infinite;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .dots-section {
+      padding: 84px 0;
+      background-color: #F5EDE2;
+      background-image: radial-gradient(#C8B5A0 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    .about-card {
+      background: rgba(255, 253, 250, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 44px;
+      align-items: center;
+      box-shadow: 0 16px 36px -12px rgba(42, 32, 28, 0.08);
+    }
+
+    /* Красивая дизайнерская рамка вокруг аватарки */
+    .avatar-wrapper {
+      position: relative;
+      padding: 12px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #F3E5D3 0%, #FFFDFB 50%, #DFC3A5 100%);
+      border: 1.5px solid var(--caramel);
+      box-shadow: 0 18px 38px -12px rgba(168, 118, 84, 0.35);
+    }
+
+    .avatar-wrapper::before,
+    .avatar-wrapper::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #FFFDFB;
+      border: 2px solid var(--caramel);
+      border-radius: 2px;
+      z-index: 3;
+    }
+    .avatar-wrapper::before { top: -6px; left: -6px; }
+    .avatar-wrapper::after { bottom: -6px; right: -6px; }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(42, 32, 28, 0.88);
+      backdrop-filter: blur(8px);
+      color: #FAF6F0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid rgba(223, 208, 190, 0.3);
+      z-index: 2;
+    }
+
+    .about-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      background: var(--sand);
+      display: block;
+    }
+
+    .about-text p { color: var(--text-soft); margin: 0 0 14px 0; font-size: 0.98rem; }
+    .highlights-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+    .highlight-box { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .highlight-box strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .highlight-box span { font-size: 0.84rem; color: var(--text-soft); }
+    .dark-portfolio-section {
+      padding: 88px 0;
+      background: linear-gradient(180deg, var(--coffee) 0%, var(--espresso) 100%);
+      color: #FAF6F0;
+      position: relative;
+      z-index: 1;
+    }
+    .dark-portfolio-section h2 { color: #FAF6F0; font-size: 2.6rem; margin-bottom: 10px; }
+    .dark-portfolio-section .eyebrow { color: var(--caramel-light); }
+
+    .portfolio-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin: 24px 0 32px; }
+    .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.07); color: #DFD0BE;
+      border: 1px solid rgba(223, 208, 190, 0.22); padding: 9px 18px;
+      border-radius: 999px; font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: all 0.25s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--caramel); color: #FFFDFB; border-color: var(--caramel); }
+
+    .carousel-nav { display: flex; gap: 10px; }
+    .carousel-arrow {
+      width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(223, 208, 190, 0.3); color: #FAF6F0; font-size: 1.2rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .carousel-arrow:hover { background: var(--caramel); border-color: var(--caramel); }
+
+    .works-carousel { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 18px; }
+    .works-carousel::-webkit-scrollbar { height: 7px; }
+    .works-carousel::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 10px; }
+    .works-carousel::-webkit-scrollbar-thumb { background: var(--caramel); border-radius: 10px; }
+
+    .work-card {
+      flex: 0 0 340px; scroll-snap-align: start; background: #332722;
+      border: 1px solid rgba(223, 208, 190, 0.16); border-radius: 22px; overflow: hidden; transition: transform 0.3s ease;
+    }
+    .work-card.hidden { display: none; }
+    .work-card:hover { transform: translateY(-5px); }
+    .work-img-wrap { position: relative; cursor: pointer; overflow: hidden; }
+    .work-card img { width: 100%; height: 225px; object-fit: cover; display: block; background: #42332D; }
+    .zoom-hint {
+      position: absolute; bottom: 10px; right: 10px; background: rgba(29, 21, 18, 0.78);
+      color: #FAF6F0; font-size: 0.75rem; padding: 4px 10px; border-radius: 8px;
+    }
+    .work-info { padding: 20px; }
+    .work-info h3 { color: #FAF6F0; font-size: 1.32rem; margin-bottom: 8px; }
+    .work-info p { color: #CBBBA9; font-size: 0.88rem; margin: 0; }
+
+    .pricelist-section { padding: 88px 0; background: var(--cream); }
+    .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 32px; }
+    .price-category {
+      background: #FFFDFB; border: 1px solid var(--border); border-radius: 24px;
+      padding: 30px; box-shadow: 0 12px 28px -10px rgba(42, 32, 28, 0.06);
+    }
+    .price-category h3 { font-size: 1.45rem; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .price-list-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+    .price-list-items li {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      font-size: 0.94rem; border-bottom: 1px dashed rgba(223, 210, 195, 0.7); padding-bottom: 6px;
+    }
+    .price-list-items li:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-name { font-weight: 500; }
+    .item-cost { color: var(--caramel); font-weight: 700; white-space: nowrap; }
+
+    .terms-card {
+      margin-top: 28px; background: linear-gradient(135deg, #EFE5D8 0%, #F7EFE5 100%);
+      border: 1px solid var(--caramel-light); border-radius: 24px; padding: 32px 36px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center;
+    }
+    .terms-list { list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 20px; }
+    .terms-list li { font-size: 0.92rem; font-weight: 500; }
+    .terms-note { background: #FFFDFB; border: 1px solid var(--border); border-radius: 18px; padding: 20px; font-size: 0.9rem; color: var(--text-soft); }
+
+    .calc-section { padding: 84px 0; background: linear-gradient(135deg, #EFE5D8 0%, #FAF6F0 100%); border-top: 1px solid var(--border); }
+    .calc-box {
+      background: #FFFDFB; border: 1px solid var(--border); border-radius: 28px; padding: 40px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center;
+    }
+    .calc-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .calc-check {
+      display: flex; align-items: center; gap: 10px; background: var(--cream); border: 1.5px solid var(--border);
+      padding: 11px 14px; border-radius: 13px; cursor: pointer; font-size: 0.88rem; font-weight: 500;
+    }
+    .calc-check:has(input:checked) { border-color: var(--caramel); background: #F4EAE0; }
+    .calc-summary { background: var(--sand); border: 1px solid var(--border); border-radius: 22px; padding: 26px; }
+    .price-big { font-family: Georgia, serif; font-size: 2.4rem; font-weight: 700; line-height: 1.1; margin: 8px 0; }
+
+    .contact-section { padding: 80px 0; background: var(--cream); border-top: 1px solid var(--border); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; }
+    form { display: flex; flex-direction: column; gap: 14px; }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: #FFFDFB; font-family: inherit; font-size: 0.95rem; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--caramel); }
+
+    footer { background: var(--espresso); color: #CBBBA9; text-align: center; padding: 44px 24px; position: relative; z-index: 1; }
+    footer a { color: #EFE5D8; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .socials { display: flex; justify-content: center; gap: 16px; margin: 18px 0; }
+    .socials a {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(239, 229, 216, 0.25);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(29, 21, 18, 0.82);
+      backdrop-filter: blur(6px); z-index: 999; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card { background: #FFFDFB; border-radius: 22px; padding: 24px; max-width: 680px; width: 100%; text-align: center; }
+    .modal-card img { max-width: 100%; max-height: 72vh; border-radius: 14px; margin-bottom: 14px; object-fit: contain; }
+
+    @media (max-width: 920px) {
+      .hero-inner, .about-card, .price-grid, .terms-card, .calc-box, .contact-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+      .work-card { flex: 0 0 290px; }
+      .terms-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .calc-options, .highlights-grid { grid-template-columns: 1fr; }
+      .about-card, .calc-box, .price-category { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Плавающие дизайнерские элементы на фоне -->
+  <div class="floating-icons" aria-hidden="true">
+    <!-- Ноутбук -->
+    <svg class="float-item" style="top: 12%; left: 4%; width: 64px; animation-duration: 13s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+      <rect x="3" y="4" width="18" height="12" rx="2"/>
+      <path d="M1 18h22"/>
+    </svg>
+    <!-- Перо векторной графики -->
+    <svg class="float-item" style="top: 24%; right: 6%; width: 56px; animation-duration: 16s; animation-delay: -3s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+      <circle cx="11" cy="11" r="2"/>
+    </svg>
+    <!-- Палитра -->
+    <svg class="float-item" style="top: 58%; left: 3%; width: 62px; animation-duration: 15s; animation-delay: -6s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="8" cy="10" r="1.2" fill="currentColor"/>
+      <circle cx="12" cy="7.5" r="1.2" fill="currentColor"/>
+      <circle cx="16" cy="10" r="1.2" fill="currentColor"/>
+      <circle cx="15" cy="15" r="1.8"/>
+    </svg>
+    <!-- Монитор с макетом -->
+    <svg class="float-item" style="top: 76%; right: 5%; width: 68px; animation-duration: 17s; animation-delay: -2s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+      <rect x="2" y="3" width="20" height="14" rx="2"/>
+      <path d="M8 21h8M12 17v4"/>
+      <rect x="5" y="6" width="6" height="5" rx="1"/>
+      <path d="M14 7h5M14 10h4"/>
+    </svg>
+    <!-- Звёздочка -->
+    <svg class="float-item" style="top: 42%; right: 12%; width: 42px; animation-duration: 11s; animation-delay: -4s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/>
+    </svg>
+  </div>
+
+  <!-- Навигационное меню -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="#A87654" stroke-width="2"/>
+          <path d="M16 7L18.2 13.8L25 16L18.2 18.2L16 25L13.8 18.2L7 16L13.8 13.8L16 7Z" fill="#A87654"/>
+        </svg>
+        <span>Карина Сунагатуллина</span>
+      </a>
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#portfolio">Портфолио</a></li>
+        <li><a href="#pricelist">Прайс-лист</a></li>
+        <li><a href="#calculator">Калькулятор</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- СЕКЦИЯ 1: Главный экран -->
+  <section id="home" class="hero-section">
+    <div class="container hero-inner">
+      <div class="hero">
+        <span class="eyebrow">Графический дизайн &bull; Айдентика &bull; Полиграфия</span>
+        <h1>Здравствуйте! Меня зовут <em>Карина Сунагатуллина</em> — графический дизайнер</h1>
+        <p>Создаю визуальные концепции, логотипы, фирменный стиль, рекламную и полиграфическую продукцию, оформление соцсетей, презентации и сайты-визитки с индивидуальным подходом к каждому проекту.</p>
+        <div class="hero-btns">
+          <a href="#portfolio" class="btn-dark">Смотреть работы</a>
+          <a href="#pricelist" class="btn-outline">Изучить прайс-лист</a>
+        </div>
+      </div>
+
+      <div class="hero-moodboard">
+        <span class="eyebrow">Опыт и бэкграунд</span>
+        <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Профессиональный подход</h3>
+        <p style="font-size: 0.88rem; color: var(--text-soft); margin: 0;">Профильное образование, работа с медийными проектами и постоянное развитие в сфере дизайна.</p>
+        <div class="exp-badges">
+          <span class="exp-badge">🎓 Петровский колледж</span>
+          <span class="exp-badge">📺 Опыт с СТС и ТНТ</span>
+          <span class="exp-badge">📖 Буклет для Ольги Бузовой</span>
+        </div>
+        <div class="palette-row">
+          <div class="swatch" style="background:#FAF6F0; color:#2A201C;">#FAF6F0</div>
+          <div class="swatch" style="background:#EFE5D8; color:#2A201C;">#EFE5D8</div>
+          <div class="swatch" style="background:#A87654; color:#FFF;">#A87654</div>
+          <div class="swatch" style="background:#2A201C; color:#FFF;">#2A201C</div>
+        </div>
+        <div style="font-size: 0.88rem; font-weight: 600;">
+          😌✨ Предоплата 50% &bull; 2 раунда правок включены
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бегущая строка -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      🤍 ЛОГОТИПЫ И БРЕНДБУКИ &nbsp;&bull;&nbsp; 🤍 ФИРМЕННЫЙ СТИЛЬ &nbsp;&bull;&nbsp; 🤍 ПОЛИГРАФИЯ И УПАКОВКА &nbsp;&bull;&nbsp; 🤍 МЕНЮ И БУКЛЕТЫ &nbsp;&bull;&nbsp; 🤍 ОФОРМЛЕНИЕ СОЦСЕТЕЙ &nbsp;&bull;&nbsp; 🤍 КАРТОЧКИ ДЛЯ МАРКЕТПЛЕЙСОВ &nbsp;&bull;&nbsp; 🤍 ПРЕЗЕНТАЦИИ И САЙТЫ-ВИЗИТКИ &nbsp;&bull;&nbsp;
+      🤍 ЛОГОТИПЫ И БРЕНДБУКИ &nbsp;&bull;&nbsp; 🤍 ФИРМЕННЫЙ СТИЛЬ &nbsp;&bull;&nbsp; 🤍 ПОЛИГРАФИЯ И УПАКОВКА &nbsp;&bull;&nbsp; 🤍 МЕНЮ И БУКЛЕТЫ &nbsp;&bull;&nbsp; 🤍 ОФОРМЛЕНИЕ СОЦСЕТЕЙ &nbsp;&bull;&nbsp; 🤍 КАРТОЧКИ ДЛЯ МАРКЕТПЛЕЙСОВ &nbsp;&bull;&nbsp; 🤍 ПРЕЗЕНТАЦИИ И САЙТЫ-ВИЗИТКИ
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 2: Обо мне -->
+  <section id="about" class="dots-section">
+    <div class="container">
+      <div class="about-card">
+        <div class="avatar-wrapper">
+          <!-- Положите ваше фото в папку рядом с index.html под именем photo.jpg -->
+          <img src="photo.jpg" alt="Карина Сунагатуллина — графический дизайнер">
+          <span class="avatar-badge">Graphic Designer ✨</span>
+        </div>
+        <div class="about-text">
+          <span class="eyebrow">О специалисте</span>
+          <h2 style="font-size: 2.3rem; margin-bottom: 14px;">Карина Сунагатуллина</h2>
+          <p>Я окончила <strong>Петровский колледж</strong> по специальности «Графический дизайнер» и в настоящее время продолжаю развиваться и работать в профессиональной сфере.</p>
+          <p>Имею опыт сотрудничества с телеканалами <strong>СТС</strong> и <strong>ТНТ</strong>, а также занималась разработкой буклета для <strong>Ольги Бузовой</strong>. Проходила дополнительные курсы по графическому дизайну и разработке фирменного стиля.</p>
+          <p>Специализируюсь на создании визуальных концепций, фирменного стиля, рекламной и полиграфической продукции. Постоянно совершенствую свои профессиональные навыки, изучаю современные тенденции дизайна и применяю полученные знания на практике.</p>
+
+          <div class="highlights-grid">
+            <div class="highlight-box">
+              <strong>🎓 Профильное образование</strong>
+              <span>Петровский колледж («Графический дизайнер») + курсы айдентики</span>
+            </div>
+            <div class="highlight-box">
+              <strong>🎬 Медиа и звёздные кейсы</strong>
+              <span>Сотрудничество с СТС, ТНТ и разработка буклета для Ольги Бузовой</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- СЕКЦИЯ 3: Листаемая карусель портфолио -->
+  <section id="portfolio" class="dark-portfolio-section">
+    <div class="container">
+      <span class="eyebrow">Избранные кейсы</span>
+      <h2>Портфолио работ</h2>
+      <p style="color: #CBBBA9; max-width: 640px; margin: 0;">Листайте проекты стрелками или свайпом. Нажмите на любую работу, чтобы открыть её в полном размере.</p>
+
+      <div class="portfolio-controls">
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterWorks('all', this)">Все проекты (13)</button>
+          <button class="filter-btn" onclick="filterWorks('branding', this)">Логотипы и фирстиль</button>
+          <button class="filter-btn" onclick="filterWorks('print', this)">Полиграфия и меню</button>
+          <button class="filter-btn" onclick="filterWorks('packaging', this)">Упаковка и развёртки</button>
+          <button class="filter-btn" onclick="filterWorks('social', this)">Баннеры и соцсети</button>
+        </div>
+
+        <div class="carousel-nav">
+          <button class="carousel-arrow" onclick="scrollCarousel(-364)" aria-label="Назад">&#8592;</button>
+          <button class="carousel-arrow" onclick="scrollCarousel(364)" aria-label="Вперёд">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="works-carousel" id="worksCarousel">
+        <div class="work-card" data-cat="branding">
+          <div class="work-img-wrap" onclick="openLightbox('tnt.jpg', 'Логотип-стикер «Хочу на ТНТ»')">
+            <img src="tnt.jpg" alt="Логотип-стикер Хочу на ТНТ">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Логотип-стикер «Хочу на ТНТ»</h3>
+            <p>Фирменная графика и адаптация логотипа для медийного проекта телеканала ТНТ.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="branding">
+          <div class="work-img-wrap" onclick="openLightbox('sts.jpg', 'Логотип-стикер «Хочу на СТС»')">
+            <img src="sts.jpg" alt="Логотип-стикер Хочу на СТС">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Логотип-стикер «Хочу на СТС»</h3>
+            <p>Яркая фирменная плашка и логотип в стилистике телеканала СТС.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="print">
+          <div class="work-img-wrap" onclick="openLightbox('oma-flyer.jpg', 'Листовка и карта лояльности «Oma»')">
+            <img src="oma-flyer.jpg" alt="Листовка и карта лояльности Oma">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Листовка и карта лояльности «Oma»</h3>
+            <p>Двусторонний флаер-меню и карта лояльности с авторскими иллюстрациями в тёплой кофейной гамме.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="branding">
+          <div class="work-img-wrap" onclick="openLightbox('oma-mockup.jpg', 'Айдентика и мокапы «Oma»')">
+            <img src="oma-mockup.jpg" alt="Айдентика и мокапы Oma">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Айдентика и мокапы «Oma»</h3>
+            <p>Разработка фирменного знака, палитры и визуализация носителей: стаканчиков, пакетов, коробок и формы.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="print">
+          <div class="work-img-wrap" onclick="openLightbox('paolo-menu.jpg', 'Разворот меню ресторана «Паоло»')">
+            <img src="paolo-menu.jpg" alt="Разворот меню ресторана Паоло">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Разворот меню ресторана «Паоло»</h3>
+            <p>Многостраничная вёрстка меню с акцентной типографикой и авторскими линейными иллюстрациями.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="print">
+          <div class="work-img-wrap" onclick="openLightbox('paolo-cover.jpg', 'Обложка меню «Паоло»')">
+            <img src="paolo-cover.jpg" alt="Обложка меню Паоло">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Обложка меню «Паоло»</h3>
+            <p>Дизайн обложки и форзаца меню в итальянском стиле с фирменным паттерном и иллюстрациями.</p>
+          </div>
+        </div>
+        <div class="work-card" data-cat="print">
+          <div class="work-img-wrap" onclick="openLightbox('sanat.jpg', 'Серия баннеров «SANAT»')">
+            <img src="sanat.jpg" alt="Серия баннеров SANAT">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Серия баннеров «SANAT»</h3>
+            <p>Адаптация рекламных макетов под разные форматы (от 40×130 см до 1,7×1,0 м) для арт-студии в Приэльбрусье.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="packaging">
+          <div class="work-img-wrap" onclick="openLightbox('fauna.jpg', 'Дизайн упаковки и мокап «Fauna»')">
+            <img src="fauna.jpg" alt="Дизайн упаковки и мокап Fauna">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Дизайн упаковки и мокап «Fauna»</h3>
+            <p>Оформление лицевой и оборотной стороны упаковки корма, инфографика преимуществ и реалистичный 3D-мокап.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="packaging">
+          <div class="work-img-wrap" onclick="openLightbox('coffee.jpg', 'Развёртка коробки кофе «Julius Meinl»')">
+            <img src="coffee.jpg" alt="Развёртка коробки кофе Julius Meinl">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Развёртка коробки кофе «Julius Meinl»</h3>
+            <p>Конструктив и допечатная подготовка развёртки картонной упаковки с вырубными клапанами и штрихкодом.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="social">
+          <div class="work-img-wrap" onclick="openLightbox('tsarev.jpg', 'Обложка-баннер «Капиталист»')">
+            <img src="tsarev.jpg" alt="Обложка-баннер Капиталист">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Обложка-баннер «Капиталист»</h3>
+            <p>Широкоформатный баннер для канала об инвестициях, капитале и недвижимости с акцентной типографикой.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="branding">
+          <div class="work-img-wrap" onclick="openLightbox('museum.jpg', 'Фирменный стиль «Русский музей»')">
+            <img src="museum.jpg" alt="Фирменный стиль Русский музей">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Фирменный стиль «Русский музей»</h3>
+            <p>Разработка айдентики со знаком грифона, фирменными паттернами, афишей выставки и сувенирным мерчем.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="social">
+          <div class="work-img-wrap" onclick="openLightbox('rescuer.jpg', 'Баннеры ВК «День спасателя»')">
+            <img src="rescuer.jpg" alt="Баннеры ВК День спасателя">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Баннеры ВК «День спасателя»</h3>
+            <p>Векторная иллюстрация и адаптация поздравительного баннера под прямоугольный и квадратный форматы.</p>
+          </div>
+        </div>
+
+        <div class="work-card" data-cat="print">
+          <div class="work-img-wrap" onclick="openLightbox('booklet.jpg', 'Дизайн буклета для Ольги Бузовой')">
+            <img src="booklet.jpg" alt="Дизайн буклета для Ольги Бузовой">
+            <span class="zoom-hint">🔍 Увеличить</span>
+          </div>
+          <div class="work-info">
+            <h3>Дизайн буклета для Ольги Бузовой</h3>
+            <p>Оформление обложки, задника и внутреннего разворота с декоративным орнаментом и авторскими иллюстрациями.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 36px; padding: 28px 32px; border-radius: 22px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(223, 208, 190, 0.25); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 4px;">Больше кейсов в Telegram и ВК</span>
+          <h3 style="color: #FAF6F0; font-size: 1.55rem; margin-bottom: 4px;">Ещё много интересного можно найти в моём портфолио в ТГК ✨</h3>
+          <p style="color: #CBBBA9; margin: 0; font-size: 0.92rem;">Переходите в Telegram-канал или на страницу ВКонтакте, чтобы посмотреть дополнительные макеты.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="https://t.me/tseepllll" target="_blank" style="background: var(--caramel); color: #FFFDFB; padding: 13px 24px; border-radius: 14px; text-decoration: none; font-weight: 600; font-size: 0.94rem;">Портфолио в ТГК &rarr;</a>
+          <a href="https://vk.ru/tseepl" target="_blank" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(223, 208, 190, 0.35); color: #FAF6F0; padding: 13px 24px; border-radius: 14px; text-decoration: none; font-weight: 600; font-size: 0.94rem;">Страница в ВК &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- СЕКЦИЯ 4: Прайс-лист и Условия работы -->
+  <section id="pricelist" class="pricelist-section">
+    <div class="container">
+      <span class="eyebrow">Стоимость услуг</span>
+      <h2 style="font-size: 2.6rem; margin-bottom: 8px;">Прайс-лист | Графический дизайн</h2>
+      <p style="color: var(--text-soft); max-width: 660px; margin: 0;">Индивидуальный подход к каждому проекту. Стоимость зависит от сложности и объёма работы.</p>
+
+      <div class="price-grid">
+        <div class="price-category">
+          <h3>✨ Фирменный стиль</h3>
+          <ul class="price-list-items">
+            <li><span class="item-name">Разработка логотипа</span><span class="item-cost">от 3 000 ₽</span></li>
+            <li><span class="item-name">Редизайн логотипа</span><span class="item-cost">от 2 000 ₽</span></li>
+            <li><span class="item-name">Фирменный стиль</span><span class="item-cost">от 8 000 ₽</span></li>
+            <li><span class="item-name">Брендбук</span><span class="item-cost">от 12 000 ₽</span></li>
+            <li><span class="item-name">Нейминг</span><span class="item-cost">от 2 500 ₽</span></li>
+          </ul>
+        </div>
+
+        <div class="price-category">
+          <h3>📖 Полиграфический дизайн</h3>
+          <ul class="price-list-items">
+            <li><span class="item-name">Визитка</span><span class="item-cost">от 800 ₽</span></li>
+            <li><span class="item-name">Листовка</span><span class="item-cost">от 1 000 ₽</span></li>
+            <li><span class="item-name">Флаер</span><span class="item-cost">от 1 000 ₽</span></li>
+            <li><span class="item-name">Буклет</span><span class="item-cost">от 2 500 ₽</span></li>
+            <li><span class="item-name">Афиша / плакат</span><span class="item-cost">от 1 500 ₽</span></li>
+            <li><span class="item-name">Подарочный сертификат</span><span class="item-cost">от 1 000 ₽</span></li>
+            <li><span class="item-name">Дизайн меню</span><span class="item-cost">от 3 000 ₽</span></li>
+            <li><span class="item-name">Каталог</span><span class="item-cost">от 600 ₽/стр.</span></li>
+            <li><span class="item-name">Наклейки / стикеры</span><span class="item-cost">от 800 ₽</span></li>
+            <li><span class="item-name">Дизайн упаковки</span><span class="item-cost">от 3 000 ₽</span></li>
+          </ul>
+        </div>
+
+        <div class="price-category">
+          <h3>📱 Оформление социальных сетей</h3>
+          <ul class="price-list-items">
+            <li><span class="item-name">Аватар</span><span class="item-cost">от 700 ₽</span></li>
+            <li><span class="item-name">Обложка сообщества</span><span class="item-cost">от 1 200 ₽</span></li>
+            <li><span class="item-name">Дизайн поста</span><span class="item-cost">от 600 ₽</span></li>
+            <li><span class="item-name">Дизайн сторис</span><span class="item-cost">от 500 ₽</span></li>
+            <li><span class="item-name">Рекламный креатив</span><span class="item-cost">от 1 000 ₽</span></li>
+            <li><span class="item-name">Комплексное оформление соцсетей</span><span class="item-cost">от 4 000 ₽</span></li>
+            <li><span class="item-name">Карточка товара для маркетплейса</span><span class="item-cost">от 800 ₽</span></li>
+          </ul>
+        </div>
+
+        <div class="price-category">
+          <h3>🎨 Дополнительные услуги</h3>
+          <ul class="price-list-items">
+            <li><span class="item-name">Ретушь фотографий</span><span class="item-cost">от 500 ₽</span></li>
+            <li><span class="item-name">Дизайн рекламного баннера</span><span class="item-cost">от 2 000 ₽</span></li>
+            <li><span class="item-name">Наружная реклама</span><span class="item-cost">от 2 000 ₽</span></li>
+            <li><span class="item-name">Дизайн презентации</span><span class="item-cost">от 500 ₽/слайд</span></li>
+            <li><span class="item-name">Дизайн сайта-визитки</span><span class="item-cost">от 7 000 ₽</span></li>
+            <li><span class="item-name">Подготовка макета к печати</span><span class="item-cost">от 500 ₽</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="terms-card">
+        <div>
+          <span class="eyebrow">Правила сотрудничества</span>
+          <h3 style="font-size: 1.7rem; margin-bottom: 6px;">Условия работы</h3>
+          <ul class="terms-list">
+            <li>🤍 Предоплата — 50%</li>
+            <li>🤍 Два раунда правок включены в стоимость</li>
+            <li>🤍 Срочный заказ — доплата 30%</li>
+            <li>🤍 Сроки и стоимость обсуждаются индивидуально</li>
+            <li>🤍 Готовые макеты в необходимых форматах</li>
+          </ul>
+        </div>
+        <div class="terms-note">
+          <strong style="display: block; margin-bottom: 6px;">Индивидуальный подход 😌✨</strong>
+          Итоговая стоимость и сроки зависят от сложности и объёма задачи. Напишите мне, чтобы получить точный расчёт под ваш проект.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 5: Интерактивный калькулятор -->
+  <section id="calculator" class="calc-section">
+    <div class="container">
+      <div class="calc-box">
+        <div>
+          <span class="eyebrow">Онлайн-оценка</span>
+          <h2 style="font-size: 2.2rem; margin-bottom: 8px;">Рассчитайте ориентировочную стоимость</h2>
+          <p style="color: var(--text-soft); margin-bottom: 20px;">Выберите нужные услуги из прайс-листа (при необходимости отметьте срочность +30%):</p>
+
+          <div class="calc-options">
+            <label class="calc-check"><input type="checkbox" value="3000" onchange="calcTotal()" checked> Разработка логотипа (от 3 000 ₽)</label>
+            <label class="calc-check"><input type="checkbox" value="8000" onchange="calcTotal()"> Фирменный стиль (от 8 000 ₽)</label>
+            <label class="calc-check"><input type="checkbox" value="12000" onchange="calcTotal()"> Брендбук (от 12 000 ₽)</label>
+            <label class="calc-check"><input type="checkbox" value="2500" onchange="calcTotal()"> Буклет (от 2 500 ₽)</label>
+            <label class="calc-check"><input type="checkbox" value="3000" onchange="calcTotal()"> Дизайн меню / упаковки (от 3 000 ₽)</label>
+            <label class="calc-check"><input type="checkbox" value="4000" onchange="calcTotal()"> Оформление соцсетей (от 4 000 ₽)</label>
+            <label class="calc-check"><input type="checkbox" value="2000" onchange="calcTotal()"> Рекламный баннер (от 2 000 ₽)</label>
+            <label class="calc-check"><input type="checkbox" value="7000" onchange="calcTotal()"> Дизайн сайта-визитки (от 7 000 ₽)</label>
+          </div>
+
+          <label class="calc-check" style="margin-top: 12px; background: #EFE5D8; border-color: var(--caramel-light);">
+            <input type="checkbox" id="urgentCheck" onchange="calcTotal()"> ⚡ Срочный заказ (+30% к стоимости)
+          </label>
+        </div>
+
+        <div class="calc-summary">
+          <span class="eyebrow">Предварительный расчёт</span>
+          <div style="font-size: 0.9rem; color: var(--text-soft);">Ориентировочно от:</div>
+          <div class="price-big" id="totalPrice">3 000 ₽</div>
+          <div style="background: #FFFDFB; border: 1px solid var(--border); padding: 14px; border-radius: 14px; margin: 16px 0;">
+            <div style="font-size: 0.85rem; color: var(--text-soft);">Предоплата 50% для старта:</div>
+            <strong style="font-size: 1.35rem; color: var(--caramel);" id="prepayPrice">1 500 ₽</strong>
+          </div>
+          <a href="#contacts" class="btn-dark" style="width: 100%; text-align: center;">Обсудить проект</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- СЕКЦИЯ 6: Контакты -->
+  <section id="contacts" class="contact-section">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Связаться со мной</span>
+        <h2 style="font-size: 2.5rem; margin-bottom: 14px;">Обсудим вашу задачу</h2>
+        <p style="color: var(--text-soft); margin-bottom: 20px;">Оставьте заявку, чтобы обсудить детали, сроки и окончательную стоимость. Предоплата 50%, два раунда правок уже включены 😌✨</p>
+        <p style="margin: 6px 0; font-weight: 600;">📞 <a href="tel:+79650140419" style="color: var(--text-main);">8 (965) 014-04-19</a></p>
+        <p style="margin: 6px 0; font-weight: 600;">✉️ <a href="mailto:tseepl@bk.ru" style="color: var(--text-main);">tseepl@bk.ru</a></p>
+        <p style="margin: 6px 0; font-weight: 600;">✈️ <a href="https://t.me/tseepllll" target="_blank" style="color: var(--caramel);">Telegram-канал: @tseepllll</a></p>
+        <p style="margin: 6px 0; font-weight: 600;">💬 <a href="https://vk.ru/tseepl" target="_blank" style="color: var(--caramel);">ВКонтакте: vk.ru/tseepl</a></p>
+      </div>
+
+      <form action="#" method="post" onsubmit="alert('Спасибо! Ваша заявка отправлена Карине Сунагатуллиной.'); this.reset(); return false;">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="email" name="email" placeholder="Ваш Email (например, name@mail.ru)" required>
+        <textarea name="message" rows="4" placeholder="Опишите ваш проект (логотип, фирменный стиль, полиграфия, соцсети...)" required></textarea>
+        <button type="submit" class="btn-dark">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Футер сайта -->
+  <footer>
+    <p>
+      Телефон: <a href="tel:+79650140419">8 (965) 014-04-19</a> &nbsp;|&nbsp;
+      Email: <a href="mailto:tseepl@bk.ru">tseepl@bk.ru</a>
+    </p>
+    <div class="socials">
+      <a href="https://vk.ru/tseepl" target="_blank" aria-label="ВКонтакте">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+      </a>
+      <a href="https://t.me/tseepllll" target="_blank" aria-label="Telegram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.89
+      <a href="https://t.me" target="_blank" aria-label="Telegram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.89 8.22l-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.3.3-.61.3l.22-3.05 5.56-5.02c.24-.21-.05-.33-.37-.12l-6.87 4.33-2.96-.92c-.64-.2-.66-.64.14-.95l11.57-4.46c.54-.2 1.01.13.84.91z"/>
+        </svg>
+      </a>
+    </div>
+    <p style="font-size: 0.85rem; opacity: 0.75;">&copy; 2026 Карина Сунагатуллина — Графический дизайнер. Все права защищены.</p>
+  </footer>
+
+  <!-- Модальное окно увеличения работы -->
+  <div id="lightboxModal" class="modal-backdrop" onclick="closeLightbox()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Просмотр проекта">
+      <h3 id="lightboxTitle" style="margin-bottom: 14px;"></h3>
+      <button class="btn-dark" onclick="closeLightbox()">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    function scrollCarousel(offset) {
+      document.getElementById('worksCarousel').scrollBy({ left: offset, behavior: 'smooth' });
+    }
+
+    function filterWorks(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-card').forEach(card => {
+        if (category === 'all' || card.dataset.cat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      document.getElementById('worksCarousel').scrollTo({ left: 0, behavior: 'smooth' });
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxModal').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('active');
+    }
+
+    function calcTotal() {
+      let sum = 0;
+      document.querySelectorAll('.calc-options input:checked').forEach(cb => {
+        sum += Number(cb.value);
+      });
+      if (document.getElementById('urgentCheck').checked) {
+        sum = Math.round(sum * 1.3);
+      }
+      document.getElementById('totalPrice').textContent = 'от ' + sum.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('prepayPrice').textContent = 'от ' + Math.round(sum / 2).toLocaleString('ru-RU') + ' ₽';
+    }
+  </script>
+
+</body>
+</html>
